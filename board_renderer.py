@@ -73,6 +73,22 @@ class RendererColors:
     captured_piece_outline: tuple[int, int, int] = (190, 190, 190)
 
 
+@dataclass(frozen=True)
+class UIButtonStyle:
+    top_color: tuple[int, int, int]
+    bottom_color: tuple[int, int, int]
+    border_color: tuple[int, int, int]
+    text_color: tuple[int, int, int]
+    border_radius: int = 8
+    hover_lighten: int = 22
+
+
+@dataclass(frozen=True)
+class UICloseStyle:
+    text_color: tuple[int, int, int]
+    hover_text_color: tuple[int, int, int]
+
+
 class PieceImageCache:
     """
     Loads and caches piece images for BoardRenderer.
@@ -236,6 +252,18 @@ class BoardRenderer:
         self.move_tracker_reserved_bottom_height = 0
         self.move_tracker_follow_latest = True
         self.post_game_button_rects: dict[str, list[object]] = {}
+        self.hovered_ui_action: Optional[str] = None
+        self._hovered_ui_rect_signature: Optional[tuple[str, int, int, int, int]] = None
+        self.ui_button_style = UIButtonStyle(
+            top_color=self.colors.post_game_button_top,
+            bottom_color=self.colors.post_game_button_bottom,
+            border_color=self.colors.post_game_button_border,
+            text_color=self.colors.post_game_button_text,
+        )
+        self.ui_close_style = UICloseStyle(
+            text_color=self.colors.post_game_close_text,
+            hover_text_color=self._lighten_color(self.colors.post_game_close_text, 38),
+        )
         self._captured_piece_outline_cache: dict[
             tuple[str, str, int, tuple[int, int, int], int],
             object,
@@ -948,7 +976,11 @@ class BoardRenderer:
         close_surface = self._post_game_body_font.render(
             "X",
             True,
-            self.colors.post_game_close_text,
+            (
+                self.ui_close_style.hover_text_color
+                if self._is_rect_hovered("close_post_game", close_rect)
+                else self.ui_close_style.text_color
+            ),
         )
         self.surface.blit(close_surface, close_surface.get_rect(center=close_rect.center))
 
@@ -999,18 +1031,29 @@ class BoardRenderer:
         self._draw_ui_button(action, rect, label=labels[action])
 
     def _draw_ui_button(self, action: str, rect, *, label: str) -> None:
+        style = self.ui_button_style
+        hovered = self._is_rect_hovered(action, rect)
+        top_color = style.top_color
+        bottom_color = style.bottom_color
+        border_color = style.border_color
+
+        if hovered:
+            top_color = self._lighten_color(top_color, style.hover_lighten)
+            bottom_color = self._lighten_color(bottom_color, style.hover_lighten)
+            border_color = self._lighten_color(border_color, style.hover_lighten)
+
         self._draw_rounded_vertical_gradient(
             rect,
-            top_color=self.colors.post_game_button_top,
-            bottom_color=self.colors.post_game_button_bottom,
-            border_color=self.colors.post_game_button_border,
-            border_radius=8,
+            top_color=top_color,
+            bottom_color=bottom_color,
+            border_color=border_color,
+            border_radius=style.border_radius,
         )
 
         label_surface = self._post_game_body_font.render(
             label,
             True,
-            self.colors.post_game_button_text,
+            style.text_color,
         )
         label_rect = label_surface.get_rect(center=rect.center)
         self.surface.blit(label_surface, label_rect)
@@ -1134,12 +1177,47 @@ class BoardRenderer:
         return button_height + 20
 
     def ui_action_at_pixel(self, pos: tuple[int, int]) -> Optional[str]:
+        hit = self._ui_action_hit_at_pixel(pos)
+
+        if hit is None:
+            return None
+
+        action, _rect = hit
+        return action
+
+    def update_hover(self, pos: tuple[int, int]) -> Optional[str]:
+        hit = self._ui_action_hit_at_pixel(pos)
+
+        if hit is None:
+            self.hovered_ui_action = None
+            self._hovered_ui_rect_signature = None
+            return None
+
+        action, rect = hit
+        self.hovered_ui_action = action
+        self._hovered_ui_rect_signature = self._ui_rect_signature(action, rect)
+        return action
+
+    def _ui_action_hit_at_pixel(self, pos: tuple[int, int]):
         for action, rects in self.post_game_button_rects.items():
             for rect in rects:
                 if rect.collidepoint(pos):
-                    return action
+                    return action, rect
 
         return None
+
+    def _is_rect_hovered(self, action: str, rect) -> bool:
+        return self._hovered_ui_rect_signature == self._ui_rect_signature(action, rect)
+
+    def _ui_rect_signature(self, action: str, rect) -> tuple[str, int, int, int, int]:
+        return (action, rect.left, rect.top, rect.width, rect.height)
+
+    def _lighten_color(
+        self,
+        color: tuple[int, int, int],
+        amount: int,
+    ) -> tuple[int, int, int]:
+        return tuple(min(255, channel + amount) for channel in color)
 
     def handle_move_tracker_scroll(
         self,

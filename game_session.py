@@ -59,6 +59,7 @@ from typing import Optional, Protocol, TextIO
 
 import chess
 
+from display_names import agent_display_name
 from view_model import BoardViewModel, PostGameView, ViewModelBuilder
 
 
@@ -146,8 +147,8 @@ class GameSession:
         self.view_model_builder = view_model_builder or ViewModelBuilder()
         self.time_control = time_control
         self.pgn_out = pgn_out
-        self.white_display_name = white_display_name or str(white)
-        self.black_display_name = black_display_name or str(black)
+        self.white_display_name = white_display_name or agent_display_name(white)
+        self.black_display_name = black_display_name or agent_display_name(black)
 
         self.board: chess.Board = initial_board if initial_board is not None else chess.Board()
         self.last_move: Optional[chess.Move] = None
