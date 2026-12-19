@@ -1,3 +1,38 @@
+﻿# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+.venv/
+env/
+.env/
+
+# Jupyter notebooks checkpoints
+.ipynb_checkpoints/
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Large or generated data files (optional; adjust as needed)
+data/
+*.sqlite3
+*.db
+
+# Node / frontend (if applicable)
+node_modules/
+dist/
+build/
+
+
+# Data
+match-database/
+tracking-outputs/
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]
@@ -23,7 +58,6 @@ Thumbs.db
 data/
 *.sqlite3
 *.db
-images/
 
 # Node / frontend (if applicable)
 node_modules/
@@ -34,3 +68,13 @@ build/
 # Data
 match-database/
 tracking-outputs/
+
+# Generated search outputs
+/divergences/
+/quiescence_diffs/
+/quiescence-diffs/
+/tracking-outputs/
+
+# Required GUI assets
+!/images/
+!/images/**

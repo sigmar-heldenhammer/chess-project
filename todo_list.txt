@@ -28,25 +28,28 @@ BoardRenderer.draw()
 
 Functionality:
 
-rank/file labels
-
 app hangs while waiting for computer to select move, then keeps going
 
 pieces move instead of teleport
 
-
-
 spaces between groups too large
 pieces do not overlap within groups
-add different colors for rows in move tracker
+
+fix look of white outline to taken piece images
+
+remove board outline
+
+
 
 
 Code cleaning:
 clean up promotion handling in chess_gui_controller's try_complete_move() function
 
+concession implemented by passing illegal move, this is janky hack
 
 
-associate human-readable names with agents
 
-fix look of white outline to taken piece images
+
+
+
 

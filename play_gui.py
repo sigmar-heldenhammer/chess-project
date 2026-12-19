@@ -73,6 +73,7 @@ import chess
 
 from board_renderer import BoardRenderer, create_pygame_board_window
 from chess_gui_controller import ChessGUIController
+from display_names import configured_or_agent_display_name
 from game_session import GameSession
 from human_gui_agent import HumanGUIAgent, HumanGUIQuitRequested
 from local_input import BoardGeometry, LocalMouseInputAdapter, PromotionMenuGeometry
@@ -319,7 +320,9 @@ class ChessGUIApp:
             return
 
         self._sync_current_board()
+        self._update_hover_cursor()
         self.render_current_position()
+        self._update_hover_cursor()
 
         self.clock.tick(self.config.controls.fps)
 
@@ -332,7 +335,9 @@ class ChessGUIApp:
                 return action
 
             self._sync_current_board()
+            self._update_hover_cursor()
             self.render_current_position()
+            self._update_hover_cursor()
             self.clock.tick(self.config.controls.fps)
 
         return "quit"
@@ -371,6 +376,16 @@ class ChessGUIApp:
             return "close_post_game"
 
         return input_result.ui_action
+
+    def _update_hover_cursor(self) -> None:
+        mouse_pos = self._pygame.mouse.get_pos()
+        hovered_action = self.renderer.update_hover(mouse_pos)
+        cursor = (
+            self._pygame.SYSTEM_CURSOR_HAND
+            if hovered_action is not None
+            else self._pygame.SYSTEM_CURSOR_ARROW
+        )
+        self._pygame.mouse.set_cursor(cursor)
 
     def render_current_position(self) -> None:
         """
@@ -526,15 +541,13 @@ class ChessGUIApp:
             else self._default_black_agent()
         )
 
-        self.white_display_name = (
-            self.config.players.white_display_name
-            if self.config.players.white_display_name is not None
-            else str(self.white)
+        self.white_display_name = configured_or_agent_display_name(
+            self.config.players.white_display_name,
+            self.white,
         )
-        self.black_display_name = (
-            self.config.players.black_display_name
-            if self.config.players.black_display_name is not None
-            else str(self.black)
+        self.black_display_name = configured_or_agent_display_name(
+            self.config.players.black_display_name,
+            self.black,
         )
 
         self.input_adapter = LocalMouseInputAdapter(
