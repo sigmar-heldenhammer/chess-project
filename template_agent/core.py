@@ -69,6 +69,7 @@ class ModularMinimaxAgent(Agent):
       - leaf: depth handling
       - move_selection: move filtering/selection + move ordering
       - ordering: move ordering + optional on_cutoff hook, used by move_selection
+      - randomize_ordering: shuffle equal ordering priorities at the root
       - tt: transposition table probe/store (NoTT by default)
       - depth_policy: time-based effective depth (NoDepthAdjustment by default)
     """
@@ -84,6 +85,7 @@ class ModularMinimaxAgent(Agent):
         move_selection: Optional[MoveSelectionPolicy] = None,
         tt: Optional[TranspositionTable] = None,
         depth_policy: Optional[DepthPolicy] = None,
+        randomize_ordering: bool = False,
         randomize_ties: bool = False,
         seed: Optional[int] = None,
         name: str = "ModularMinimaxAgent",
@@ -103,9 +105,9 @@ class ModularMinimaxAgent(Agent):
         self.depth_policy: DepthPolicy = depth_policy or NoDepthAdjustment()
         self.tracker: Optional[SearchTracker] = None
 
+        self.randomize_ordering = bool(randomize_ordering)
         self.randomize_ties = bool(randomize_ties)
-        if seed is not None:
-            random.seed(seed)
+        self._rng = random.Random(seed)
 
         # Last-search diagnostics (kept compatible with your current style)
         self.last_root_best_move: Optional[chess.Move] = None
@@ -215,6 +217,7 @@ class ModularMinimaxAgent(Agent):
             depth=ctx.depth,
             ply_from_root=ctx.ply_from_root,
             tt_move_hint=tt_hint,
+            rng=self._rng if self.randomize_ordering and ctx.ply_from_root == 0 else None,
         )
         ordered = selection.moves
 
@@ -340,7 +343,7 @@ class ModularMinimaxAgent(Agent):
         if not best_pvs:
             best_pv: List[chess.Move] = []
         else:
-            best_pv = random.choice(best_pvs) if self.randomize_ties else best_pvs[0]
+            best_pv = self._rng.choice(best_pvs) if self.randomize_ties else best_pvs[0]
 
         # 7) TT store (at every node), using bound kind if cut off.
         # NOTE: If you later use TT with selective search, consider whether selective-node

@@ -18,6 +18,7 @@ quiescence search, while still knowing whether a node was searched selectively.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from random import Random
 from typing import Optional, Sequence, List, Protocol
 
 import chess
@@ -42,6 +43,7 @@ class MoveSelectionPolicy(Protocol):
         *,
         ply_from_root: int = 0,
         tt_move_hint: Optional[chess.Move] = None,
+        rng: Optional[Random] = None,
     ) -> MoveSelection:
         ...
 
@@ -75,12 +77,14 @@ class DefaultMoveSelection:
         *,
         ply_from_root: int = 0,
         tt_move_hint: Optional[chess.Move] = None,
+        rng: Optional[Random] = None,
     ) -> MoveSelection:
         ordered = self.ordering.order_moves(
             board,
             moves,
             depth,
             tt_move_hint=tt_move_hint,
+            rng=rng,
         )
         return MoveSelection(moves=ordered, is_selective=False)
 
@@ -139,6 +143,7 @@ class QuiescentMoveSelection:
         *,
         ply_from_root: int = 0,
         tt_move_hint: Optional[chess.Move] = None,
+        rng: Optional[Random] = None,
     ) -> MoveSelection:
         # Full-width phase.
         if depth > self.q_start_depth:
@@ -147,6 +152,7 @@ class QuiescentMoveSelection:
                 moves,
                 depth,
                 tt_move_hint=tt_move_hint,
+                rng=rng,
             )
             return MoveSelection(moves=ordered, is_selective=False)
 
@@ -159,6 +165,7 @@ class QuiescentMoveSelection:
                 moves,
                 depth,
                 tt_move_hint=tt_move_hint,
+                rng=rng,
             )
             return MoveSelection(moves=ordered, is_selective=False)
 
@@ -181,6 +188,7 @@ class QuiescentMoveSelection:
             tactical,
             depth,
             tt_move_hint=None,
+            rng=rng,
         )
         return MoveSelection(moves=ordered, is_selective=True)
 

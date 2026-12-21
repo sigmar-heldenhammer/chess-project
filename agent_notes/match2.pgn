@@ -1,0 +1,180 @@
+[Event "Self-Play"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "A"]
+[Black "B"]
+[Result "1-0"]
+[TimeControl "-"]
+[Termination "checkmate"]
+
+1. h3 g6 2. g3 a5 3. Bg2 Ra7 4. e3 b6 5. h4 c5 6. Nc3 d6 7. Rh2 Ra6 8. Qe2 Ra7 9. Qc4 Bf5 10. Qb5+ Nc6 11. Bxc6+ Bd7 12. Bxd7+ Rxd7 13. Qb3 g5 14. hxg5 e5 15. Nd5 Qxg5 16. Nxb6 Re7 17. Qb5+ Kd8 18. Qxa5 f5 19. Qa8+ Kc7 20. Qxf8 Kxb6 21. Qd8+ Kb5 22. Qb8+ Ka6 23. Qxd6+ Ka5 24. Qxc5+ Ka4 25. b3# 1-0
+
+[Event "Self-Play"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "B"]
+[Black "A"]
+[Result "0-1"]
+[TimeControl "-"]
+[Termination "checkmate"]
+
+1. a4 Nf6 2. Ra3 d6 3. e3 Be6 4. a5 h6 5. Ne2 Bg4 6. f3 Bh5 7. g3 Bxf3 8. Rg1 e6 9. d3 Be7 10. d4 Bf8 11. Ra2 a6 12. b4 c6 13. Ra4 Ke7 14. Nd2 Bh5 15. g4 Bg6 16. Nb1 Rh7 17. Bb2 Qd7 18. h3 Qd8 19. Nc1 Nfd7 20. Na2 c5 21. dxc5 Nc6 22. cxd6+ Ke8 23. Bc4 Qh4+ 24. Kd2 Bxd6 25. Ra3 Qf2+ 26. Be2 Na7 27. Rh1 Bc7 28. Bxg7 Rxg7 29. c3 Ne5 30. Qa4+ Ke7 31. Nc1 Bxb1 32. h4 Rxg4 33. Na2 Bh7 34. Rh3 Bg6 35. e4 Rxe4 36. Qc2 Rxe2+ 37. Kc1 Rxc2+ 38. Kb1 Rxa2+ 39. Kc1 Qg1# 0-1
+
+[Event "Self-Play"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "A"]
+[Black "B"]
+[Result "1/2-1/2"]
+[TimeControl "-"]
+[Termination "threefold repetition (claimable)"]
+
+1. e4 h6 2. Nc3 f6 3. Qf3 e6 4. a4 Bc5 5. Qh5+ g6 6. Qxc5 d6 7. Qe3 Bd7 8. a5 g5 9. Ke2 c6 10. a6 bxa6 11. Nh3 Qe7 12. Qf3 a5 13. Rxa5 Kd8 14. d3 Kc7 15. Rg1 Bc8 16. b3 Kb7 17. g3 Bd7 18. Nb1 Be8 19. Rh1 Bg6 20. Ra1 a5 21. Bb2 Ra6 22. c3 Ka7 23. Qe3+ Ka8 24. Bg2 Bh5+ 25. Kd2 Qf8 26. Re1 Bf7 27. Ng1 d5 28. exd5 exd5 29. d4 h5 30. Bc1 Qc8 31. Kc2 Qf5+ 32. Kd2 Qd7 33. Bh1 Qb7 34. Ke2 Qb5+ 35. Kf3 g4+ 36. Kg2 Qxb3 37. Nd2 Qc2 38. Ba3 Qg6 39. Rad1 Qc2 40. Ra1 Rb6 41. Nf1 Ra6 1/2-1/2
+
+[Event "Self-Play"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "B"]
+[Black "A"]
+[Result "0-1"]
+[TimeControl "-"]
+[Termination "checkmate"]
+
+1. b4 f6 2. Nc3 a6 3. a4 Nh6 4. Ra3 e6 5. Bb2 Bxb4 6. Rb3 Bxc3 7. dxc3 O-O 8. Rb4 c6 9. Rc4 g5 10. Qd6 Re8 11. Ba1 a5 12. Qd4 Na6 13. Kd2 b6 14. Qe4 Ra7 15. Kd3 g4 16. g3 Kh8 17. Ke3 b5 18. axb5 Qb6+ 19. Kd3 Qxb5 20. f3 gxf3 21. exf3 Nc5+ 22. Ke3 Nxe4 23. Rxe4 Qxf1 24. Bb2 Qe1+ 25. Kd3 Qf1+ 26. Ke3 Nf5+ 27. Kf4 Re7 28. h3 d6 29. c4 Rac7 30. Bxf6+ Rg7 31. Bxg7+ Kxg7 32. Kg5 h6+ 33. Kg4 a4 34. Kh5 Nxg3+ 35. Kg4 Nxh1 36. h4 Qxg1+ 37. Kh3 Nf2# 0-1
+
+[Event "Self-Play"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "A"]
+[Black "B"]
+[Result "1/2-1/2"]
+[TimeControl "-"]
+[Termination "threefold repetition (claimable)"]
+
+1. Nh3 c5 2. g3 a6 3. Ng5 h5 4. h4 f5 5. f4 d5 6. Bg2 b5 7. O-O Nd7 8. Bxd5 Nb8 9. Bxa8 Bd7 10. Bd5 Nh6 11. Bg2 Rg8 12. Kh2 Qa5 13. Bd5 Rh8 14. Rg1 Qb4 15. Kh3 Qa4 16. d3 Qb4 17. c3 Qa5 18. c4 b4 19. Be3 e6 20. Ba8 e5 21. fxe5 f4+ 22. Kh2 fxe3 23. e6 Ng4+ 24. Kh1 Bc8 25. Nf3 Bxe6 26. Re1 g6 27. Qc1 Nf2+ 28. Kg1 Nh3+ 29. Kh1 Nf2+ 30. Kg2 Bh3+ 31. Kh2 Bd6 32. Qxe3+ Kd7 33. Qxf2 Bg4 34. Nfd2 Be7 35. Bd5 Qc7 36. Rd1 Bxh4 37. Qf7+ Be7 38. Qxg6 Bxe2 39. Qe6+ Kd8 40. Qxe2 Bf6 41. Qe1 Bxb2 42. Nb3 Bxa1 43. Nxa1 Qd6 44. Be4 a5 45. a4 bxa3 46. Qxa5+ Ke7 47. Nxa3 Rh6 48. Qa7+ Nd7 49. d4 cxd4 50. c5 Qe6 51. Bc2 Qe2+ 52. Kg1 Qe3+ 53. Kh2 Qe2+ 54. Kh1 Qf3+ 55. Kg1 Qxg3+ 56. Kh1 Qh3+ 57. Kg1 Qg3+ 58. Kh1 Qh3+ 59. Kg1 1/2-1/2
+
+[Event "Self-Play"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "B"]
+[Black "A"]
+[Result "1-0"]
+[TimeControl "-"]
+[Termination "checkmate"]
+
+1. Nc3 g6 2. f3 c6 3. d3 Qb6 4. Nh3 f6 5. b3 Na6 6. Qd2 e6 7. Rb1 Qb4 8. Kf2 b6 9. Qe3 Qxc3 10. Kg1 Qxc2 11. Ra1 Ke7 12. Ba3+ c5 13. Qe4 d5 14. Qd4 b5 15. Qf4 h6 16. Nf2 Kd8 17. Re1 Qxa2 18. Bc1 Qxb3 19. Qg3 Ke7 20. Qxg6 Nb8 21. Nh3 Qb1 22. Qg3 Nc6 23. Qc7+ Ke8 24. Qxc6+ Kf7 25. Qxa8 Bg7 26. Qxa7+ Ne7 27. Qxc5 Bd7 28. Ng5+ fxg5 29. Qa7 Be8 30. e3 g4 31. fxg4 Bc6 32. Re2 Qxc1 33. Rf2+ Kg6 34. Qxe7 Bc3 35. Qxe6+ Kh7 36. Qe7+ Kg6 37. Qd6+ Kg7 38. Qe7+ Kg6 39. Qf7+ Kg5 40. Qh5# 1-0
+
+[Event "Self-Play"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "A"]
+[Black "B"]
+[Result "1/2-1/2"]
+[TimeControl "-"]
+[Termination "threefold repetition (claimable)"]
+
+1. Nh3 g6 2. Nf4 g5 3. Nd3 f6 4. g4 Kf7 5. Rg1 c6 6. Nc5 Kg6 7. Rg3 Qc7 8. Rg2 b6 9. Na4 b5 10. Nac3 b4 11. Na4 Qa5 12. Nc5 Qxc5 13. b3 Qe5 14. c3 bxc3 15. dxc3 Kf7 16. Qd2 Nh6 17. Qd3 Ng8 18. Qc4+ e6 19. e4 a6 20. Be2 Kg7 21. Bd1 d5 22. Qe2 dxe4 23. a4 Qc5 24. Qxe4 Qa7 25. f3 Nd7 26. Qxc6 Bb7 27. Qxd7+ Kg6 28. Qd3+ Kg7 29. Qd7+ Be7 30. Qxe6 Bxf3 31. Bxf3 Rf8 32. Rg3 Bd8 33. Rh3 Qg1+ 34. Kd2 Qf2+ 35. Kd1 Qg1+ 36. Kd2 Qf2+ 37. Kd1 Qg1+ 1/2-1/2
+
+[Event "Self-Play"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "B"]
+[Black "A"]
+[Result "1/2-1/2"]
+[TimeControl "-"]
+[Termination "threefold repetition (claimable)"]
+
+1. d4 Na6 2. a4 c6 3. f3 b6 4. b3 Nb8 5. Be3 h5 6. Bd2 e6 7. g3 Qf6 8. Bh3 Qxd4 9. Nc3 Qf6 10. Bxe6 Qxe6 11. h3 Ba6 12. Rc1 d6 13. b4 Nd7 14. Ra1 Rd8 15. f4 Qf6 16. g4 hxg4 17. Kf2 Qd4+ 18. e3 Qxb4 19. Qxg4 Ndf6 20. Qd1 Rh4 21. e4 Rh6 22. Qe1 Rh8 23. Kg3 Ke7 24. Qe3 Nh5+ 25. Kg2 Rh6 26. Nge2 Rg6+ 27. Kf2 Bxe2 28. Kxe2 Qc4+ 29. Ke1 f6 30. Nb1 Qxc2 31. Bb4 Nh6 32. Na3 Qxa4 33. Bxd6+ Kxd6 34. Qd3+ Ke7 35. Qf3 Qa5+ 36. Kf2 Qd2+ 37. Kf1 Nxf4 38. h4 Ne6 39. h5 Rg5 40. e5 Rxe5 41. Qxc6 Qd3+ 42. Kg1 Qg3+ 43. Kf1 Qd3+ 44. Kg2 Qd2+ 45. Kf1 1/2-1/2
+
+[Event "Self-Play"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "A"]
+[Black "B"]
+[Result "1/2-1/2"]
+[TimeControl "-"]
+[Termination "threefold repetition (claimable)"]
+
+1. Nh3 a6 2. Rg1 Nc6 3. Nf4 f5 4. g3 Nh6 5. f3 Nf7 6. Nc3 Rg8 7. Nb1 Nb4 8. h3 b6 9. Nc3 Nh8 10. Rg2 Rb8 11. Nh5 g6 12. Nf4 g5 13. Nh5 Nf7 14. Rg1 Rh8 15. f4 gxf4 16. Nxf4 Rg8 17. e3 a5 18. Rb1 Bb7 19. g4 fxg4 20. hxg4 Nh6 21. a4 Qc8 22. Nh5 Bc6 23. d4 Ba8 24. Nb5 c6 25. Na7 Qb7 26. Nxc6 Nxc6 27. Bd2 e5 28. Nf6+ Kd8 29. Nxg8 Nxg8 30. d5 Nce7 31. d6 Ng6 32. Bc4 Nh6 33. Ra1 Bxd6 34. g5 Nf5 35. Bb3 Bf8 36. c4 Bg7 37. Ra2 Ke7 38. Ra1 Rg8 39. Ra3 Bf8 40. c5 Rg7 41. cxb6 Qxb6 42. Bc4 Qxb2 43. Bb4+ Qxb4+ 44. Kf2 Qxa3 45. Ke2 Qxe3+ 46. Kf1 Qh3+ 47. Ke1 Qe3+ 48. Kf1 Qh3+ 49. Ke2 Qh2+ 50. Kf1 1/2-1/2
+
+[Event "Self-Play"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "B"]
+[Black "A"]
+[Result "1-0"]
+[TimeControl "-"]
+[Termination "checkmate"]
+
+1. Nh3 f5 2. a3 g6 3. e3 Nf6 4. Bc4 Nc6 5. a4 Rb8 6. Ra3 Bg7 7. Ke2 d6 8. d3 Kd7 9. Bb3 Re8 10. Ra2 Bh6 11. Qe1 Ra8 12. Bd2 Bg7 13. Rf1 Bf8 14. f3 Bg7 15. Na3 h6 16. Bc4 Rh8 17. Qa1 Nb8 18. Bf7 a5 19. Bxg6 h5 20. Bxf5+ e6 21. Bg6 c6 22. Rd1 Rh6 23. Bf7 Qc7 24. g3 Rh7 25. Qb1 Ra6 26. Rg1 Rh6 27. c3 Ke7 28. Ng5 b6 29. Re1 Ra8 30. Rf1 Kd8 31. Nxe6+ Bxe6 32. Bxe6 Qb7 33. f4 Qc7 34. Be1 Ra6 35. Kd1 Ke7 36. f5 Rh8 37. h4 Re8 38. Rf2 Bf8 39. Rc2 Qd8 40. Bc4 Ra8 41. b3 Nbd7 42. Qa1 c5 43. Nb5 d5 44. Bxd5 Nxd5 45. d4 Nxe3+ 46. Ke2 Nxc2 47. Rxc2 Kf6+ 48. Kf1 cxd4 49. Bd2 d3 50. Bg5+ Kxf5 51. Bxd8 dxc2 52. Nd4+ Ke4 53. Qe1+ Kd5 54. Qxe8 c1=Q+ 55. Kg2 Qb2+ 56. Nc2 Qxc2+ 57. Kf1 Qb1+ 58. Kf2 Qa2+ 59. Ke1 Qa1+ 60. Kd2 Qb2+ 61. Ke1 Qxc3+ 62. Ke2 Qb2+ 63. Ke1 Qb1+ 64. Kf2 Qb2+ 65. Ke1 Qb1+ 66. Ke2 Rxd8 67. Qxd8 Qc2+ 68. Kf3 Qxb3+ 69. Kg2 Qc2+ 70. Kg1 Qd1+ 71. Kh2 Qc2+ 72. Kh1 Qc1+ 73. Kh2 Qb2+ 74. Kh1 Qb1+ 75. Kg2 Qa2+ 76. Kg1 Qa1+ 77. Kh2 Qb2+ 78. Kh3 Bg7 79. Qxd7+ Ke5 80. Qxg7+ Kd5 81. Qxb2 Kd6 82. Qxb6+ Kd7 83. Qxa5 Ke8 84. Qxh5+ Kd8 85. Qg6 Kc7 86. a5 Kb8 87. Qb6+ Kc8 88. Qb5 Kd8 89. g4 Kc8 90. Kg3 Kd8 91. Kg2 Kc7 92. Qg5 Kd6 93. Kg1 Kc7 94. Qc1+ Kd7 95. Qd1+ Ke6 96. Qd4 Kf7 97. Qf2+ Ke6 98. Kf1 Kd6 99. Qg1 Ke6 100. Qe3+ Kd5 101. Qe8 Kc4 102. Qc8+ Kb5 103. Qf5+ Kc6 104. Qe5 Kd7 105. g5 Kc8 106. Kf2 Kd8 107. Kf1 Kd7 108. Qa1 Kd6 109. Qb1 Kc5 110. Qd1 Kc6 111. Qh5 Kc5 112. Kg1 Kb5 113. g6+ Ka4 114. Qf5 Kb3 115. Qd3+ Kb2 116. Kf2 Kc1 117. Qd8 Kc2 118. Qd4 Kc1 119. Qc3+ Kd1 120. Qb4 Kc2 121. Kg3 Kc1 122. Qc3+ Kd1 123. Qa1+ Ke2 124. h5 Ke3 125. Qg1+ Ke2 126. Qc1 Kd3 127. Kh2 Ke2 128. Qc4+ Ke1 129. Qc7 Kd1 130. Qc4 Ke1 131. Qc8 Kd1 132. Qc5 Kd2 133. Qd4+ Ke1 134. Qd5 Kf2 135. Qa2+ Kf3 136. Qf7+ Ke4 137. Kh3 Ke5 138. a6 Ke4 139. Qc4+ Ke3 140. Qg8 Kd4 141. Kg3 Kc5 142. a7 Kb5 143. a8=Q Kb6 144. Kh2 Kc5 145. Qgb8 Kc4 146. Qb6 Kd3 147. Qbc6 Kd4 148. Qh8+ Ke3 149. Qcc3+ Ke2 150. Qcc8 Kd2 151. Qa1 Kd3 152. g7 Ke4 153. g8=Q Kf4 154. Qc5 Ke4 155. Qcf8 Kd3 156. Qh6 Ke2 157. Kh1 Kf2 158. Qg2# 1-0
+
+[Event "Self-Play"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "A"]
+[Black "B"]
+[Result "0-1"]
+[TimeControl "-"]
+[Termination "checkmate"]
+
+1. Nc3 e5 2. Nd5 c6 3. Nc3 Nh6 4. Ne4 Qa5 5. a3 Nf5 6. h4 Qd5 7. Ng5 a6 8. d4 exd4 9. N1h3 Nxh4 10. Nxh7 Rxh7 11. f4 Qa5+ 12. Kf2 Qc5 13. Kg3 Nf5+ 14. Kh2 Ne7 15. f5 Qe5+ 16. Kg1 Nxf5 17. Bg5 Rh5 18. Bd2 Qd5 19. Qc1 c5 20. Kh2 g6 21. Ba5 Nc6 22. Bb6 Qe5+ 23. Kg1 Nce7 24. Bxc5 Qxc5 25. c4 dxc3+ 26. e3 Rh7 27. bxc3 a5 28. Qd2 Qc7 29. Qe1 Bg7 30. Rd1 Be5 31. Qd2 Nc6 32. Re1 Bh8 33. g3 Qxg3+ 34. Bg2 Rh6 35. Rc1 g5 36. Rf1 Ng7 37. e4 f6 38. Qd1 Qxc3 39. Kf2 Qc5+ 40. Kf3 Qxa3+ 41. Kf2 Qb2+ 42. Ke1 Qxg2 43. Rxf6 Qxh1+ 44. Rf1 Qxh3 45. Rf2 Qh1+ 46. Rf1 Qxe4+ 47. Kd2 d5 48. Kc1 Qc4+ 49. Kb2 Qb5+ 50. Ka3 Qc5+ 51. Kb3 a4+ 52. Ka2 Nb4+ 53. Kb1 Rb8 54. Qxa4+ Nc6 55. Ka2 Rh2+ 56. Kb1 Qb6+ 57. Kc1 Qb2+ 58. Kd1 Qb1# 0-1
+
+[Event "Self-Play"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "B"]
+[Black "A"]
+[Result "0-1"]
+[TimeControl "-"]
+[Termination "checkmate"]
+
+1. b3 Nh6 2. f3 Ng8 3. e4 Nf6 4. e5 Nd5 5. Be2 h6 6. Kf2 b6 7. Bb5 e6 8. c4 Qh4+ 9. Kf1 Nf4 10. h3 Kd8 11. d3 Ng6 12. g4 Nxe5 13. Kg2 Qf6 14. Qe1 Nxd3 15. Qd1 Qxa1 16. Qxd3 Qxa2+ 17. Ne2 h5 18. Bg5+ f6 19. gxh5 fxg5 20. Bxd7 Nxd7 21. Rc1 Rxh5 22. Rh1 a6 23. Rh2 Qb2 24. Kg3 Qe5+ 25. f4 gxf4+ 26. Nxf4 Qe1+ 27. Kg2 Bb7+ 28. Nd5 exd5 29. cxd5 a5 30. Qb5 Qe4+ 31. Kg1 Qxb1+ 32. Kf2 Qc2+ 33. Ke3 Qxh2 34. h4 Qh3+ 35. Kd4 Rxh4# 0-1
+
+[Event "Self-Play"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "A"]
+[Black "B"]
+[Result "0-1"]
+[TimeControl "-"]
+[Termination "checkmate"]
+
+1. a4 h5 2. h4 c5 3. f4 c4 4. Ra3 Rh6 5. Nf3 d6 6. e3 Rh8 7. Bxc4 g5 8. fxg5 a5 9. c3 e6 10. Bb5+ Ke7 11. Ra2 Ra7 12. Bd3 Ra8 13. Qe2 Bg7 14. Na3 Ra7 15. Qf2 Kd7 16. Bb5+ Ke7 17. Nb1 d5 18. Ra1 Qd6 19. Bf1 Rh7 20. d3 Kd7 21. Qc2 Kc6 22. Kf2 Ra8 23. Ra2 Bh8 24. Qd1 Bd7 25. g6 fxg6 26. e4 dxe4 27. Nfd2 Qf8+ 28. Nf3 exf3 29. gxf3 Qg7 30. Bg2 Qf6 31. f4+ Kb6 32. Be3+ Ka6 33. b4 axb4 34. cxb4 Be8 35. Bd2 Qd4+ 36. Ke2 Nf6 37. Rh3 Ra7 38. Qh1 b6 39. Bc1 Qxb4 40. Re3 Qxb1 41. Rd2 Bxa4 42. Rxe6 Ng8 43. Rxg6 Rae7+ 44. Kf3 Qa1 45. Rxg8 Bc6+ 46. Kf2 Qd4+ 47. Kg3 Qe3+ 48. Bf3 Bxf3 49. Ra2+ Kb7 50. Bxe3 Bxh1 51. Bf2 Bc3 52. Kh3 Nc6 53. Rf8 b5 54. Raa8 Bg7 55. Rg8 Bh6 56. f5 b4 57. Kh2 Bd5 58. Rgc8 Bf4+ 59. Kg1 Reg7+ 60. Kf1 Ne5 61. Rab8+ Ka6 62. d4 Bg2+ 63. Ke1 Nd3+ 64. Ke2 Bxb8 65. Kxd3 Bf4 66. f6 Rg6 67. Be1 b3 68. Bf2 Rxf6 69. Re8 Bh3 70. Ke2 b2 71. Ra8+ Kb5 72. Rf8 Rxf8 73. Kf3 b1=Q 74. d5 Rff7 75. Bd4 Rf8 76. Bf2 Be5+ 77. Ke3 Bg4 78. Be1 Qxe1+ 79. Kd3 Bf5# 0-1
+
+[Event "Self-Play"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "B"]
+[Black "A"]
+[Result "0-1"]
+[TimeControl "-"]
+[Termination "checkmate"]
+
+1. f3 h6 2. g4 e6 3. Bg2 b6 4. e4 c6 5. Bf1 f6 6. a4 Qc7 7. h3 Qd8 8. Ke2 g6 9. Ra2 Bd6 10. Qe1 Bb7 11. c3 Kf8 12. Ke3 Qc8 13. Bg2 Na6 14. Qe2 Nb8 15. Ra1 Kf7 16. Qf2 Be5 17. h4 Kg7 18. Kd3 Ba6+ 19. Ke3 Qc7 20. Ra3 d6 21. b4 Bc8 22. c4 Ba6 23. Bh3 Bxc4 24. Qg2 Kf7 25. Kf2 Ke7 26. Ke1 Kd8 27. Kf2 Qe7 28. Ke1 Qc7 29. Kd1 a6 30. Kc2 Qd7 31. Kd1 Bf4 32. Nc3 Kc8 33. Ke1 Kd8 34. a5 bxa5 35. Rxa5 c5 36. bxc5 dxc5 37. Rxc5 Bd3 38. Qf2 Qe8 39. Qd4+ Ke7 40. Qxd3 Bg3+ 41. Ke2 Bxh4 42. Qb1 Nd7 43. Qb7 Rd8 44. Bg2 Bg3 45. Bb2 Kd6 46. Qc6+ Ke7 47. Rc4 h5 48. Ba3+ Kf7 49. Qxa6 Kg7 50. gxh5 gxh5 51. d3 e5 52. Nb1 Kh6 53. Rc6 h4 54. Rc1 Kh5 55. Qd6 Ra8 56. Bb4 Ra2+ 57. Nd2 Rxd2+ 58. Kxd2 Bf4+ 59. Ke2 Bxc1 60. Qc7 Bb2 61. Bd2 Nf8 62. Ke1 Kg6 63. Kf1 Ba1 64. Qc2 Kf7 65. Qc4+ Kg7 66. Ne2 Ne7 67. Qb3 Nd7 68. Nc1 Bd4 69. Qc2 Nb6 70. Qa2 Rf8 71. Rxh4 Nbc8 72. Ba5 Qd7 73. Qa3 Kg6 74. Qa2 Qb5 75. Rg4+ Kh5 76. Bc7 Qe8 77. Qe6 Qb5 78. Ke2 Qb2+ 79. Ke1 Qxc1+ 80. Ke2 Qxc7 81. Rg3 Qc2+ 82. Ke1 Bc3+ 83. Kf1 Qxd3+ 84. Kf2 Qd2+ 85. Kf1 Qe1# 0-1
+
+[Event "Self-Play"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "A"]
+[Black "B"]
+[Result "0-1"]
+[TimeControl "-"]
+[Termination "checkmate"]
+
+1. d3 d6 2. a4 Bf5 3. f4 Qc8 4. h4 Qd8 5. Ra3 h5 6. Kf2 Bc8 7. Ke3 Na6 8. Kf3 b6 9. e4 Nb8 10. Qe1 Nf6 11. Rb3 Bg4+ 12. Ke3 Rg8 13. d4 Rh8 14. Bb5+ c6 15. Bf1 Qc8 16. Nc3 c5 17. dxc5 Qxc5+ 18. Kd2 Qd4+ 19. Bd3 Qc5 20. Nd5 Nxd5 21. exd5 Qxd5 22. Ra3 Qxg2+ 23. Ne2 Qc6 24. Rg1 Bxe2 25. Kxe2 Rh6 26. Rg3 Re6+ 27. Be3 b5 28. axb5 Qc8 29. c4 Qc5 30. b4 Qb6 31. Rf3 Qd8 32. c5 dxc5 33. bxc5 a5 34. bxa6 Rh6 35. Bb5+ Nd7 36. Bxd7+ Qxd7 37. c6 Rxc6 38. Qg1 Rc2+ 39. Ke1 Qd8 40. Qf1 Rac8 41. Qg1 e5 42. Rb3 Qxh4+ 43. Kf1 exf4 44. Ba7 Rc1+ 45. Kg2 Rxg1+ 46. Kxg1 Rc1+ 47. Kg2 Rc2+ 48. Kf1 Rc1+ 49. Kg2 Rc2+ 50. Kg1 Qg4+ 51. Rg3 Qd1# 0-1
+

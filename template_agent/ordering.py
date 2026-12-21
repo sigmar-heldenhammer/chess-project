@@ -7,6 +7,7 @@ Created on Fri Jan 16 22:26:20 2026
 
 import chess
 from collections import defaultdict
+from random import Random
 from typing import Optional, Sequence, List, Dict, Tuple
 
 from .agent_templates import CutoffKind, PIECE_VALUES
@@ -14,6 +15,9 @@ from .agent_templates import CutoffKind, PIECE_VALUES
 
 class BasicOrdering:
     """No history; optionally puts TT hint first."""
+    def _priority(self, board: chess.Board, move: chess.Move) -> Tuple[float, ...]:
+        return ()
+
     def order_moves(
         self,
         board: chess.Board,
@@ -21,12 +25,23 @@ class BasicOrdering:
         depth: int,
         *,
         tt_move_hint: Optional[chess.Move] = None,
+        rng: Optional[Random] = None,
     ) -> List[chess.Move]:
         out = list(moves)
         if tt_move_hint is not None and tt_move_hint in out:
             out.remove(tt_move_hint)
-            out.insert(0, tt_move_hint)
-        return out
+        else:
+            tt_move_hint = None
+
+        scored = [(self._priority(board, move), move) for move in out]
+        if rng is not None:
+            rng.shuffle(scored)
+        # A stable sort preserves the shuffled order only among equal priorities.
+        scored.sort(key=lambda item: item[0], reverse=True)
+        ordered = [move for _, move in scored]
+        if tt_move_hint is not None:
+            ordered.insert(0, tt_move_hint)
+        return ordered
 
     def on_cutoff(
         self,
@@ -86,24 +101,8 @@ class ActivityOrdering(BasicOrdering):
 
         return score
 
-    def order_moves(
-        self,
-        board: chess.Board,
-        moves: Sequence[chess.Move],
-        depth: int,
-        *,
-        tt_move_hint: Optional[chess.Move] = None,
-    ) -> List[chess.Move]:
-        out = list(moves)
-        scored = [(self._activity_score(board, mv), mv) for mv in out]
-        scored.sort(key=lambda t: t[0], reverse=True)
-        ordered = [mv for _, mv in scored]
-
-        # Optional TT hint: force to front (useful if TT stores best_move).
-        if tt_move_hint is not None and tt_move_hint in ordered:
-            ordered.remove(tt_move_hint)
-            ordered.insert(0, tt_move_hint)
-        return ordered
+    def _priority(self, board: chess.Board, move: chess.Move) -> Tuple[float, ...]:
+        return (self._activity_score(board, move),)
 
 
 class HistoryOrdering(ActivityOrdering):
@@ -154,36 +153,8 @@ class HistoryOrdering(ActivityOrdering):
 
     # --- required OrderingPolicy methods ---
 
-    def order_moves(
-        self,
-        board: chess.Board,
-        moves: Sequence[chess.Move],
-        depth: int,
-        *,
-        tt_move_hint: Optional[chess.Move] = None,
-    ) -> List[chess.Move]:
-        # Reset tables between games (best effort).
-        # self._maybe_reset_for_new_game(board)
-
-        turn = board.turn
-
-        # Score each candidate move once.
-        scored: List[Tuple[float, int, chess.Move]] = []
-        for mv in moves:
-            a = self._activity_score(board, mv)
-            h = self._history_count(turn, mv)
-            scored.append((a, h, mv))
-
-        # Primary: activity desc; Secondary: history desc
-        scored.sort(key=lambda t: (t[0], t[1]), reverse=True)
-        ordered = [mv for _, _, mv in scored]
-
-        # Optional TT hint: force first (helps if TT stores best_move later).
-        if tt_move_hint is not None and tt_move_hint in ordered:
-            ordered.remove(tt_move_hint)
-            ordered.insert(0, tt_move_hint)
-
-        return ordered
+    def _priority(self, board: chess.Board, move: chess.Move) -> Tuple[float, ...]:
+        return (self._activity_score(board, move), self._history_count(board.turn, move))
 
     def on_cutoff(
         self,

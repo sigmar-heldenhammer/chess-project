@@ -6,6 +6,7 @@ Created on Wed Jan 14 21:11:50 2026
 """
 
 from typing import Optional, Protocol, Sequence, List, Literal, Callable
+from random import Random
 import chess
 from dataclasses import dataclass
 
@@ -110,6 +111,7 @@ class OrderingPolicy(Protocol):
         depth: int,
         *,
         tt_move_hint: Optional[chess.Move] = None,
+        rng: Optional[Random] = None,
     ) -> List[chess.Move]:
         ...
 

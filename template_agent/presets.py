@@ -24,12 +24,13 @@ def make_basic_minimax(depth: int = 3) -> ModularMinimaxAgent:
     return ModularMinimaxAgent(
         depth=depth,
         evaluator=MaterialEvaluator(draw_contempt=0.0, near_rep_nudge=0.0),
-        terminal=DefaultTerminal(draw_contempt=0.0),
+        terminal=DefaultTerminal(draw_contempt=0.1),
         leaf=DepthZeroLeaf(),
         ordering=ActivityOrdering(),
         tt=NoTT(),
         depth_policy=NoDepthAdjustment(),
-        randomize_ties=True,
+        randomize_ordering=True,
+        randomize_ties=False,
         name=f"BasicMinimax(d={depth})",
     )
 
@@ -53,7 +54,8 @@ def make_tt_minimax(depth: int = 3) -> ModularMinimaxAgent:
         ordering=ActivityOrdering(),
         tt=SimpleDictTT(),
         depth_policy=NoDepthAdjustment(),
-        randomize_ties=True,
+        randomize_ordering=True,
+        randomize_ties=False,
         name=f"TTMinimax(d={depth})",
     )
 
@@ -76,7 +78,8 @@ def make_history_minimax(depth: int = 3) -> ModularMinimaxAgent:
         ordering=HistoryOrdering(),
         tt=SimpleDictTT(),
         depth_policy=NoDepthAdjustment(),
-        randomize_ties=True,
+        randomize_ordering=True,
+        randomize_ties=False,
         name=f"HHMinimax(d={depth})",
     )
 
@@ -108,7 +111,8 @@ def make_id_minimax(depth: int = 3, min_depth=-3) -> ModularMinimaxAgent:
 
         tt=NoTT(),
         depth_policy=NoDepthAdjustment(),
-        randomize_ties=True,
+        randomize_ordering=True,
+        randomize_ties=False,
         name=f"IDMinimax(d={depth})",
     )
 
@@ -134,7 +138,8 @@ def make_eval_minimax(depth: int = 3) -> ModularMinimaxAgent:
         move_selection=DefaultMoveSelection(base_ordering),
         tt=NoTT(),
         depth_policy=NoDepthAdjustment(),
-        randomize_ties=True,
+        randomize_ordering=True,
+        randomize_ties=False,
         name=f"EvalMinimax(d={depth})",
     )
 
@@ -164,6 +169,7 @@ def make_qsearch_agent(depth: int = 3, min_depth: int = -3) -> ModularMinimaxAge
         ),
         tt=NoTT(),
         depth_policy=NoDepthAdjustment(),
-        randomize_ties=True,
+        randomize_ordering=True,
+        randomize_ties=False,
         name=f"QSearchMinimax(d={depth}, q={min_depth})",
     )
