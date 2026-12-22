@@ -68,7 +68,7 @@ class SearchResult:
 
 @dataclass(frozen=True)
 class TTProbe:
-    """Result of probing TT."""
+    """Result of probing TT; value and flag use the requested root_color's perspective."""
     hit: bool
     value: Optional[float] = None
     flag: Optional[TTFlag] = None
@@ -128,11 +128,22 @@ class OrderingPolicy(Protocol):
 
 
 class TranspositionTable(Protocol):
-    def probe(self, board: chess.Board, *, depth: int, alpha: float, beta: float) -> TTProbe: ...
+    """Cache scores and bounds in root_color's perspective, with color-specific entries."""
+
+    def new_game(self) -> None:
+        """Perform this table's game-start actions."""
+        ...
+
+    def clear(self) -> None:
+        """Discard all entries before a new game."""
+        ...
+
+    def probe(self, board: chess.Board, *, root_color: chess.Color, depth: int, alpha: float, beta: float) -> TTProbe: ...
     def store(
         self,
         board: chess.Board,
         *,
+        root_color: chess.Color,
         depth: int,
         value: float,
         flag: TTFlag,

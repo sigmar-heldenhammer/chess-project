@@ -11,7 +11,7 @@ from typing import Optional
 
 class DefaultTerminal:
     """
-    Terminal check using python-chess' claim_draw=True.
+    Terminal check for endings reached by played moves, matching the arena.
     Uses evaluator material to apply optional draw contempt logic.
     """
     def __init__(self, *, mate_value: float = MATE_VALUE, draw_contempt: float = 0.0):
@@ -19,10 +19,14 @@ class DefaultTerminal:
         self.draw_contempt = float(draw_contempt)
 
     def terminal_value(self, board: chess.Board, root_color: chess.Color, evaluator: Evaluator) -> Optional[float]:
-        if not board.is_game_over(claim_draw=True):
-            return None
+        outcome = board.outcome(claim_draw=False)
+        if outcome is None:
+            if not board.is_repetition(3) and not board.is_fifty_moves():
+                return None
+            res = "1/2-1/2"
+        else:
+            res = outcome.result()
 
-        res = board.result(claim_draw=True)
         if res == "1-0":
             return self.mate_value if root_color == chess.WHITE else -self.mate_value
         if res == "0-1":

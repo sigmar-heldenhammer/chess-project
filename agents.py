@@ -10,6 +10,10 @@ import chess
 from typing import Optional
 
 class Agent:
+    def new_game(self) -> None:
+        """Prepare per-game state before play begins; subclasses may override."""
+        pass
+
     def select_move(
         self,
         board: chess.Board,

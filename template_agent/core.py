@@ -13,6 +13,8 @@ from __future__ import annotations
 
 from typing import Optional, List, Any
 
+from game_lifecycle import perform_new_game_actions
+
 from .agent_templates import (
     SearchContext,
     SearchResult,
@@ -52,7 +54,8 @@ try:
     from agents import Agent  # type: ignore
 except Exception:  # pragma: no cover
     class Agent:  # fallback so the file is importable standalone
-        pass
+        def new_game(self) -> None:
+            pass
 
 
 # ----------------------------
@@ -115,6 +118,20 @@ class ModularMinimaxAgent(Agent):
         self.last_root_pv: List[chess.Move] = []
 
     # ---- public API expected by arena ----
+    def new_game(self) -> None:
+        """Notify configured strategies; overrides should call super().new_game()."""
+        super().new_game()
+        perform_new_game_actions((
+            self.driver,
+            self.evaluator,
+            self.terminal,
+            self.leaf,
+            self.ordering,
+            self.move_selection,
+            self.tt,
+            self.depth_policy,
+        ))
+
     def select_move(
         self,
         board: chess.Board,
@@ -191,19 +208,35 @@ class ModularMinimaxAgent(Agent):
         if leaf_val is not None:
             return SearchResult(value=leaf_val, pv=[], cutoff="none", best_move=None)
 
-        # 3) TT probe (history-blind, but safe now that terminal/leaf already handled).
-        tt_probe = self.tt.probe(board, depth=ctx.depth, alpha=ctx.alpha, beta=ctx.beta)
+        # 3) Use the TT only at internal nodes, keeping root searches uncached.
+        tt = self.tt if ctx.ply_from_root > 0 else NoTT()
+        alpha_original = ctx.alpha
+        beta_original = ctx.beta
+        tt_probe = tt.probe(
+            board,
+            root_color=ctx.root_color,
+            depth=ctx.depth,
+            alpha=alpha_original,
+            beta=beta_original,
+        )
         tt_hint = tt_probe.best_move_hint
+        can_reuse_tt = (
+            tt_probe.hit
+            and tt_probe.value is not None
+            and tt_probe.flag == "EXACT"
+        )
+        tt_draw_risk = can_reuse_tt and board.can_claim_threefold_repetition()
+        if can_reuse_tt and not tt_draw_risk and tt_hint is not None:
+            board.push(tt_hint)
+            try:
+                tt_draw_risk = board.can_claim_threefold_repetition()
+            finally:
+                board.pop()
 
-        # For now: only return directly on EXACT hits.
-        if tt_probe.hit and tt_probe.value is not None and tt_probe.flag == "EXACT":
-            if ctx.root_color == "WHITE":
-                tt_lookup_val = tt_probe.value
-            else:
-                tt_lookup_val = -1.0 * tt_probe.value
-
+        # Only reuse exact scores when no move can claim threefold repetition.
+        if can_reuse_tt and not tt_draw_risk:
             return SearchResult(
-                value=tt_lookup_val,
+                value=tt_probe.value,
                 pv=[tt_probe.best_move_hint],
                 cutoff="none",
                 best_move=tt_hint,
@@ -221,10 +254,9 @@ class ModularMinimaxAgent(Agent):
         )
         ordered = selection.moves
 
-        alpha = ctx.alpha
-        beta = ctx.beta
+        alpha = alpha_original
+        beta = beta_original
         cutoff_kind: CutoffKind = "none"
-        stored_flag: TTFlag = "EXACT"
 
         # 5) Optional stand-pat candidate for selective search.
         #
@@ -304,7 +336,6 @@ class ModularMinimaxAgent(Agent):
                 # beta cutoff
                 if alpha >= beta:
                     cutoff_kind = "beta"
-                    stored_flag = "LOWER"
                     self.move_selection.on_cutoff(
                         board=ctx.board,
                         root_color=ctx.root_color,
@@ -329,7 +360,6 @@ class ModularMinimaxAgent(Agent):
                 # alpha cutoff
                 if alpha >= beta:
                     cutoff_kind = "alpha"
-                    stored_flag = "UPPER"
                     self.move_selection.on_cutoff(
                         board=ctx.board,
                         root_color=ctx.root_color,
@@ -345,18 +375,24 @@ class ModularMinimaxAgent(Agent):
         else:
             best_pv = self._rng.choice(best_pvs) if self.randomize_ties else best_pvs[0]
 
-        # 7) TT store (at every node), using bound kind if cut off.
+        # 7) Classify against the original window, in root_color's perspective.
+        # Even without a local cutoff, child bounds can leave this node's value
+        # outside that window; such a result is not exact.
         # NOTE: If you later use TT with selective search, consider whether selective-node
         # results should be stored differently from full-width exact results.
-        if ctx.root_color == "WHITE":
-            tt_val = best_val
+        stored_flag: TTFlag
+        if best_val <= alpha_original:
+            stored_flag = "UPPER"
+        elif best_val >= beta_original:
+            stored_flag = "LOWER"
         else:
-            tt_val = -1.0 * best_val
+            stored_flag = "EXACT"
 
-        self.tt.store(
+        tt.store(
             board=ctx.board,
+            root_color=ctx.root_color,
             depth=ctx.depth,
-            value=tt_val,
+            value=best_val,
             flag=stored_flag,
             best_move=best_move,
         )

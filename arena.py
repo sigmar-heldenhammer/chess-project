@@ -12,6 +12,20 @@ import chess
 import chess.pgn
 from typing import Optional, Callable
 from agents import Agent
+from game_lifecycle import perform_new_game_actions
+
+
+def _played_outcome(board: chess.Board) -> Optional[chess.Outcome]:
+    """Adjudicate the current position without considering unplayed moves."""
+    outcome = board.outcome(claim_draw=False)
+    if outcome is not None:
+        return outcome
+    if board.is_repetition(3):
+        return chess.Outcome(chess.Termination.THREEFOLD_REPETITION, None)
+    if board.is_fifty_moves():
+        return chess.Outcome(chess.Termination.FIFTY_MOVES, None)
+    return None
+
 
 def play_game(
     white: Agent,
@@ -45,9 +59,10 @@ def play_game(
         time_left = {chess.WHITE: None, chess.BLACK: None}
 
     agents = {chess.WHITE: white, chess.BLACK: black}
+    perform_new_game_actions(agents.values())
     ply = 0  # half-move index
 
-    while not board.is_game_over(claim_draw=True):
+    while (outcome := _played_outcome(board)) is None:
         side = board.turn
         agent = agents[side]
         start = time.time()
@@ -94,7 +109,7 @@ def play_game(
         node = node.add_variation(move)
 
     else:
-        result = board.result(claim_draw=True)
+        result = outcome.result()
         game.headers["Termination"] = describe_termination(board)
 
     game.headers["Result"] = result
@@ -136,10 +151,10 @@ def describe_termination(board: chess.Board) -> str:
         return "75-move rule"
     if board.is_fivefold_repetition():
         return "fivefold repetition"
-    if board.can_claim_threefold_repetition():
-        return "threefold repetition (claimable)"
-    if board.can_claim_fifty_moves():
-        return "50-move rule (claimable)"
+    if board.is_repetition(3):
+        return "threefold repetition"
+    if board.is_fifty_moves():
+        return "50-move rule"
     if board.is_variant_draw():
         return "draw"
     return "game over"
